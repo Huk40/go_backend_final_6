@@ -2,30 +2,16 @@ package main
 
 import (
 	"log"
-	"net/http"
 	"os"
-	"time"
 
-	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/handlers"
+	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/server"
 )
 
 func main() {
 	logger := log.New(os.Stdout, "INFO: ", log.LstdFlags)
+	srv := server.CreateServer(logger)
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", handlers.IndexHandler)
-	mux.HandleFunc("/upload", handlers.UploadHandler)
-
-	srv := &http.Server{
-		Addr:         ":8080",
-		Handler:      mux,
-		ErrorLog:     logger,
-		ReadTimeout:  5 * time.Second,
-		WriteTimeout: 10 * time.Second,
-		IdleTimeout:  15 * time.Second,
-	}
-
-	if err := srv.ListenAndServe(); err != nil {
+	if err := srv.Start(); err != nil {
 		logger.Fatal(err)
 	}
 }

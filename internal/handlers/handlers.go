@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -11,10 +12,6 @@ import (
 )
 
 func IndexHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		http.Error(w, "page not found", http.StatusNotFound)
-		return
-	}
 
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -23,10 +20,6 @@ func IndexHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "index.html")
 }
 func UploadHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/upload" {
-		http.Error(w, "page not found", http.StatusNotFound)
-		return
-	}
 	if r.Method != http.MethodPost {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
@@ -68,7 +61,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if _, err := w.Write([]byte(result)); err != nil {
-		http.Error(w, "failed to send response", http.StatusInternalServerError)
+		log.Printf("failed to send response: %v", err)
 		return
 	}
 }

@@ -37,3 +37,7 @@ func CreateServer(logger *log.Logger) *Server {
 		server: srv,
 	}
 }
+
+func (s *Server) Start() error {
+	return s.server.ListenAndServe()
+}
